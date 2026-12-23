@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  網頁資料敘事｜D 捲動式（Scrollytelling）範例
+  ============================================================
+  檔案結構：
+    index.html      ← 本檔，內容都在這裡改
+    css/style.css   ← 樣式
+    js/main.js      ← 捲動切換圖表（一般不需要修改）
+
+  頁面骨架：
+    ① Hero｜Hook
+    ② 背景｜Setting
+    ③ Q1 描述現況     （故事的基準）
+    ④ Q2 比較差異     （出現轉折）
+    ⑤ Q3 趨勢或關係   （關鍵發現 Aha Moment）
+    ⑥ 結論｜Next Steps
+    ⑦ 資料來源與方法
+
+  要改的地方都標了「✏️」。
+
+  ============================================================
+-->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✏️ 網頁標題 -->
+  <title>蜜蜂正在消失？｜網頁資料敘事</title>
+  <!-- ✏️ 網頁摘要（分享到社群時會顯示） -->
+  <meta name="description" content="透過美國農業部 (USDA) 2015 至 2025 年的統計資料，探討美國養蜂場隱形的威脅、蜂群主要損失原因，以及破解大家熟知的 CCD 迷思。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <!-- ============================================================
+       ① Hero｜Hook：一個反常的數字或問題，讓人想繼續往下看
+       ============================================================ -->
+   <header class="hero hero--image">
+
+    <!-- ✏️ 換成你的圖片；alt 用一句話描述圖片內容 -->
+    <!-- 圖片焦點：如果手機版裁掉了重點，在 header 加上 style="--focus: 30% center"（左右%、上下） -->
+    <figure class="hero-media">
+     <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
+    <source src="images/hero3.mp4" type="video/mp4">
+</video>
+    </figure>
+
+    <div class="hero-content">
+      <!-- ✏️ 專題名稱或分類 -->
+      <p class="hero-kicker">視覺設計期末專題｜美國蜂群健康威脅與死亡原因分析</p>
+      <!-- ✏️ 大標 -->
+      <h1 class="hero-title">蜜蜂正在消失？</h1>
+      <!-- ✏️ 小標 -->
+      <p class="hero-sub">或許你也聽過「蜜蜂正在消失」或者「蜂蜜將來會很昂貴」的擔憂，究竟是什麼在影響牠們？</p>
+      <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
+    </div>
+
+    <!-- ✏️ 圖片來源（自己拍的也寫「作者自攝」） -->
+    <p class="hero-credit">資料來源：U.S. Department of Agriculture (USDA)</p>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         ② 背景｜Setting：交代脈絡，讓讀者知道為什麼要在意
+         ============================================================ -->
+    <section class="block" id="setting">
+      <div class="block-inner">
+        <p class="label">背景</p>
+        <!-- ✏️ -->
+        <h2>每一口花蜜與果實背後，都有牠們的付出</h2>
+        <p>蜜蜂肩負全球農業授粉與生態命脈，然而大眾常將蜂群危機歸咎於「蜂群崩潰失調症（CCD）」。究竟什麼才是影響蜂群健康、導致蜂蜜產量與生態受衝擊的真正原因？</p>
+        <p>本專題透過美國農業部（USDA）2015 年至 2025 年的統計資料，探討美國養蜂場隱形的威脅、蜂群主要損失原因，以及破解大家熟知的 CCD 迷思。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ③④⑤ 資料故事：左側圖表固定，右側文字捲過時切換圖表
+         手機版：圖表固定在上方，文字卡片在下方捲動
+         ============================================================ -->
+    <section class="story" id="story" aria-label="資料故事">
+
+      <!-- 固定在畫面上的圖表區 -->
+      <div class="graphic">
+
+        <!-- 進度指示：目前看到第幾個問題，也可以點擊跳轉 -->
+        <nav class="progress" aria-label="故事進度">
+          <button class="progress-dot is-active" type="button" data-target="0">Q1 現況</button>
+          <button class="progress-dot" type="button" data-target="1">Q2 差異</button>
+          <button class="progress-dot" type="button" data-target="2">Q3 趨勢</button>
+        </nav>
+
+        <div class="graphic-stack">
+
+          <!-- 圖表 Q1：描述現況 -->
+          <figure class="chart-slot is-active" data-slot="0">
+            <figcaption class="chart-kicker">Q1｜描述現況</figcaption>
+            <div class="chart-frame chart-frame--auto">
+              <iframe
+                src="https://datawrapper.dwcdn.net/NRMz1/3/"
+                title="Q1 圖表：美國養蜂場各項健康威脅比例"
+                aria-label="散佈圖"
+                loading="lazy"
+                scrolling="no"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q1 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://datawrapper.dwcdn.net/…</code>
+              </div>
+            </div>
+            <!-- ✏️ 圖表下方的小字：資料來源 -->
+            <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
+          </figure>
+
+          <!-- 圖表 Q2：比較差異 -->
+          <figure class="chart-slot" data-slot="1">
+            <figcaption class="chart-kicker">Q2｜比較差異</figcaption>
+            <div class="chart-frame">
+              <!-- ✏️ -->
+              <iframe
+                src="https://datawrapper.dwcdn.net/NRMz1/3/"
+                title="Q2 圖表：2015-2025 美國蜂群季度損失率與四季平均軌跡"
+                loading="lazy"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q2 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://flo.uri.sh/visualisation/…/embed</code>
+              </div>
+            </div>
+            <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
+          </figure>
+
+          <!-- 圖表 Q3：趨勢或關係 -->
+          <figure class="chart-slot" data-slot="2">
+            <figcaption class="chart-kicker">Q3｜趨勢或關係</figcaption>
+            <div class="chart-frame">
+              <!-- ✏️ -->
+              <iframe
+                src="https://flo.uri.sh/visualisation/31131220/embed"
+                title="Q3 圖表：CCD Lost 占每年損失總數比例"
+                loading="lazy"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q3 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://datawrapper.dwcdn.net/…</code>
+              </div>
+            </div>
+            <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
+          </figure>
+
+        </div>
+      </div>
+
+      <!-- 捲動的文字段落：數量要和上面的 chart-slot 一樣 -->
+      <div class="steps">
+
+        <!-- ③ Q1 描述現況：建立基準，「一般情況是這樣」 -->
+        <article class="step" data-step="0">
+          <div class="step-card">
+            <p class="label">Q1｜描述現況</p>
+            <!-- ✏️ 標題直接寫結論，不要寫「圖表一」 -->
+            <h2>瓦蟎是蜂群健康的主要威脅</h2>
+            <!-- ✏️ 說明 -->
+            <p>瓦蟎 (Varroa mites) 影響比例達 27.3%，是美國養蜂場壓倒性最主要的健康威脅，各季影響比例皆高達 22% 至 28% 以上，遠超害蟲 (8.2%)、農藥 (6.4%)、未知原因 (5.9%)、病毒 (4.4%) 與其他因素 (5.1%)。</p>
+            <!-- ✏️ 轉場句：把讀者帶到下一個問題。這句最常被省略，但最重要 -->
+            <p class="transition">但是，這些威脅在一年四季造成的損失都一樣嗎？</p>
+          </div>
+        </article>
+
+        <!-- ④ Q2 比較差異：出現轉折，「但是這裡不一樣」 -->
+        <article class="step" data-step="1">
+          <div class="step-card">
+            <p class="label">Q2｜比較差異</p>
+            <!-- ✏️ -->
+            <h2>季節性滯後效應：越冬是損失高峰期</h2>
+            <p>每年的第四季度 (10-12月) 至第一季度 (1-3月) 通常是蜂群損失的高峰期 (常突破 40 萬甚至 50 萬群)。</p>
+            <p>夏秋季累積壓力：農藥影響在 7-9 月最高，瓦蟎則是在 4-6 月及 10-12 月偏高。從四季平均軌跡來看，Q1（冬末）損失率達 15.3%，Q4（秋冬）為 14.5%，高於 Q2（春末）的 10.7% 與 Q3（盛夏）的 12.4%。</p>
+            <!-- ✏️ 轉場句 -->
+            <p class="transition">除了瓦蟎與季節壓力，大眾最常聽到的「CCD 蜂群崩潰失調症」真的是主因嗎？</p>
+          </div>
+        </article>
+
+        <!-- ⑤ Q3 趨勢或關係：關鍵發現 Aha Moment -->
+        <article class="step" data-step="2">
+          <div class="step-card">
+            <p class="label">Q3｜趨勢或關係</p>
+            <!-- ✏️ -->
+            <h2>CCD 並非蜂群損失主要原因</h2>
+            <p>CCD (Colony Collapse Disorder，蜂群崩潰失調症) 指蜂巢內的外勤工蜂大量神秘消失，卻未在蜂巢內或周圍留下大量屍體的現象。</p>
+            <p>根據統計，每年的 CCD Lost 只占每年損失總數的 21.66%，也就是約等於五分之一 (≈20%)，不足以成為蜂群損失的主要原因。</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ⑥ 結論｜Next Steps：所以呢？讀者該知道或做什麼
+         ============================================================ -->
+    <section class="block block--alt" id="conclusion">
+      <div class="block-inner">
+        <p class="label">結論</p>
+        <h2>蜂群消亡非單一因素造成</h2>
+        <!-- ✏️ 一句話的核心結論（Big Idea） -->
+        <p class="takeaway">綜觀 2015 至 2025 年的統計，美國蜂群的消亡是瓦蟎寄生、病原疾病、農藥殘留與季節交替等多重壓力交織下的產物，並非單一因素造成。</p>
+        <!-- ✏️ 具體的下一步：給誰、做什麼 -->
+        <ul class="next-steps">
+          <li>
+            <strong>給一般大眾</strong>
+            理解蜂群危機不只是 CCD 症候群，而是全年各季節累積的多重環境與寄生蟲壓力。
+          </li>
+          <li>
+            <strong>給養蜂與環境管理者</strong>
+            唯有正視瓦蟎在全年各季節帶來的持續威脅，並加強越冬前的綜合防護與環境管理，才能真正找到緩解蜂群危機、守護生態平衡的解方。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ⑦ 資料來源與方法：網頁敘事的基本誠信
+         ============================================================ -->
+    <section class="block" id="sources">
+      <div class="block-inner sources">
+        <p class="label">資料來源與方法</p>
+
+        <!-- ✏️ 每張圖的來源與製作工具 -->
+        <h3>資料來源</h3>
+        <ul>
+          <li>Q1：U.S. Department of Agriculture (USDA)，2015–2025，〈Honey Bee Colonies〉，<a href="https://esmis.nal.usda.gov/publication/honey-bee-colonies" target="_blank" rel="noopener noreferrer">連結</a>。製作工具：Datawrapper</li>
+          <li>Q2：U.S. Department of Agriculture (USDA)，2015–2025，〈Honey Bee Colonies〉，<a href="https://esmis.nal.usda.gov/publication/honey-bee-colonies" target="_blank" rel="noopener noreferrer">連結</a>。製作工具：Datawrapper</li>
+          <li>Q3：U.S. Department of Agriculture (USDA)，2015–2025，〈Honey Bee Colonies〉，<a href="https://esmis.nal.usda.gov/publication/honey-bee-colonies" target="_blank" rel="noopener noreferrer">連結</a>。製作工具：Flourish</li>
+        </ul>
+
+        <!-- ✏️ -->
+        <h3>處理方式</h3>
+        <ul>
+          <li>整理 USDA 2015 年至 2025 年各季度數據，分別統計瓦蟎、害蟲、農藥、未知、病毒與其他原因的影響比例，計算四季平均損失率軌跡，並比對 CCD Lost 占每年總損失數的百分比。</li>
+        </ul>
+
+        <!-- ✏️ -->
+        <h3>限制</h3>
+        <ul>
+          <li>2019 Q2 因官方未進行調查而無數據；本資料範圍為美國養蜂場之統計，反映各威脅因素與損失比例之關聯，相關不等於單一因果關係。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <!-- ✏️ 作者資訊 -->
+    <p>作者：林昀臻｜視覺設計期末作品｜2026</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
