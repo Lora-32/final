@@ -639,3 +639,108 @@ a {
     scroll-behavior: auto;
   }
 }
+/* ============================================================
+   Q1 純文字/向量 KPI 視覺卡
+   ============================================================ */
+.kpi-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 40px);
+  flex-wrap: wrap;
+}
+
+.kpi-hex-img {
+  width: clamp(92px, 13vw, 136px);
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kpi-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-tag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.kpi-number {
+  font-size: clamp(64px, 9vw, 112px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-number span {
+  font-size: 0.46em;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-left: 0.06em;
+}
+
+.kpi-sublist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.kpi-subitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(246, 238, 214, 0.45);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.kpi-mini-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.kpi-subitem strong {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .kpi-hex-img {
+    width: 64px;
+  }
+
+  .kpi-number {
+    font-size: 48px;
+  }
+
+  .kpi-sublist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .kpi-subitem {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .kpi-subitem strong {
+    font-size: 13px;
+  }
+}

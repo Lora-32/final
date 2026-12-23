@@ -93,15 +93,67 @@
 
         <div class="graphic-stack">
 
-         <!-- 圖表 Q1：描述現況（先用整張擷取畫面測試） -->
+        <!-- 圖表 Q1：描述現況（純 HTML/CSS KPI 卡片） -->
           <figure class="chart-slot is-active" data-slot="0">
             <figcaption class="chart-kicker">Q1｜描述現況</figcaption>
             <div class="chart-frame chart-frame--kpi">
-              <div class="kpi-board kpi-board--snapshot">
-                <img
-                  class="kpi-snapshot-img"
-                  src="images/q1-kpi.png"
-                  alt="瓦蟎佔比 27.3% 與害蟲 8.2%、農藥 6.4%、未知 5.9%、病毒 4.4%、其他 5.1% 統計圖">
+              <div class="kpi-board">
+                <div class="kpi-hero">
+                  <img
+                    class="kpi-hex-img"
+                    src="images/varroa-hex.png"
+                    alt="六角形蜂巢框內的瓦蟎圖示">
+                  <div class="kpi-main">
+                    <span class="kpi-tag">主要威脅｜瓦蟎</span>
+                    <div class="kpi-number">27.3<span>%</span></div>
+                  </div>
+                </div>
+
+                <ul class="kpi-sublist" aria-label="其他威脅因素比例">
+                  <li class="kpi-subitem">
+                    <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M5 17c2-4 5-6 7-2s5 2 7-3" stroke-linecap="round"/>
+                      <circle cx="7" cy="14" r="1.2" fill="currentColor" stroke="none"/>
+                      <circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/>
+                      <circle cx="17" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>害蟲</span>
+                    <strong>8.2%</strong>
+                  </li>
+                  <li class="kpi-subitem">
+                    <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M9 6h6l1 4v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l1-4Z"/>
+                      <path d="M12 3v3M16 7h4M18 5l2 2-2 2"/>
+                    </svg>
+                    <span>農藥</span>
+                    <strong>6.4%</strong>
+                  </li>
+                  <li class="kpi-subitem">
+                    <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M9.8 9.2a2.4 2.4 0 0 1 4.4 1.3c0 1.8-2.2 2.2-2.2 3.8" stroke-linecap="round"/>
+                      <circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>未知</span>
+                    <strong>5.9%</strong>
+                  </li>
+                  <li class="kpi-subitem">
+                    <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="12" cy="12" r="5"/>
+                      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>病毒</span>
+                    <strong>4.4%</strong>
+                  </li>
+                  <li class="kpi-subitem">
+                    <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M12 3v2.5M12 18.5V21M4.2 7.5l2.2 1.3M17.6 15.2l2.2 1.3M19.8 7.5l-2.2 1.3M6.4 15.2l-2.2 1.3" stroke-linecap="round"/>
+                    </svg>
+                    <span>其他</span>
+                    <strong>5.1%</strong>
+                  </li>
+                </ul>
               </div>
             </div>
             <!-- ✏️ 圖表下方的小字：資料來源 -->
