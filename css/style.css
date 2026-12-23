@@ -594,3 +594,43 @@ a {
     scroll-behavior: auto;
   }
 }
+/* ============================================================
+   背景光影動態：雙暖光暈漂移（不干擾圖表與文字）
+   ============================================================ */
+body {
+  position: relative;
+  background: #fdf8ea;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(242, 194, 66, 0.34) 0%, rgba(242, 194, 66, 0) 46%),
+    radial-gradient(circle at 82% 70%, rgba(217, 138, 28, 0.24) 0%, rgba(217, 138, 28, 0) 50%);
+  filter: blur(48px);
+  animation: honeyAuraDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes honeyAuraDrift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(0.98);
+  }
+}
+
+/* 確保主要內容疊在光暈上方 */
+.hero,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
