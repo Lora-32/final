@@ -33,6 +33,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: var(--font);
   color: var(--ink);
   background: linear-gradient(120deg, #fffdf7 0%, #fbf3dc 50%, #f5ebd1 100%);
@@ -42,6 +43,20 @@ body {
   font-size: 18px;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 背景光影動態：雙暖光暈漂移（不干擾圖表與文字） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(242, 194, 66, 0.34) 0%, rgba(242, 194, 66, 0) 46%),
+    radial-gradient(circle at 82% 70%, rgba(217, 138, 28, 0.24) 0%, rgba(217, 138, 28, 0) 50%);
+  filter: blur(48px);
+  animation: honeyAuraDrift 16s ease-in-out infinite alternate;
 }
 
 @keyframes honeyGlow {
@@ -54,6 +69,25 @@ body {
   100% {
     background-position: 0% 50%;
   }
+}
+
+@keyframes honeyAuraDrift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(0.98);
+  }
+}
+
+.hero,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 h1,
@@ -141,8 +175,6 @@ a {
 
 /* ------------------------------------------------------------
    ① Hero 替代版：大圖＋大標＋小標
-   使用方式：<header class="hero hero--image">
-   圖片放在 images/ 資料夾；--focus 可調整裁切時保留的焦點
    ------------------------------------------------------------ */
 .hero--image {
   position: relative;
@@ -161,14 +193,7 @@ a {
   margin: 0;
 }
 
-.hero-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--focus, center);
-}
-
+.hero-media img,
 .hero-media video {
   display: block;
   width: 100%;
@@ -177,7 +202,6 @@ a {
   object-position: var(--focus, center);
 }
 
-/* 下方漸層：讓白色文字在任何圖片上都讀得清楚 */
 .hero--image::after {
   content: "";
   position: absolute;
@@ -223,7 +247,6 @@ a {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* 圖片來源標示 */
 .hero-credit {
   position: absolute;
   right: 16px;
@@ -324,7 +347,6 @@ a {
   padding: 0 24px;
 }
 
-/* 固定的圖表區 */
 .graphic {
   position: sticky;
   top: 0;
@@ -337,7 +359,6 @@ a {
   gap: 16px;
 }
 
-/* 進度指示 */
 .progress {
   display: flex;
   flex-wrap: wrap;
@@ -367,7 +388,6 @@ a {
   color: #fff;
 }
 
-/* 三張圖疊在同一個位置，只顯示目前這一張 */
 .graphic-stack {
   display: grid;
 }
@@ -377,7 +397,6 @@ a {
   transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
-/* 有 JS 時才隱藏非目前的圖；JS 沒載入時三張圖會依序排列 */
 .js .chart-slot {
   opacity: 0;
   visibility: hidden;
@@ -395,7 +414,6 @@ a {
   margin-bottom: 8px;
 }
 
-/* 圖表外框：預設 4:3，可用 style="--ratio: 16 / 9" 調整 */
 .chart-frame {
   position: relative;
   width: 100%;
@@ -414,9 +432,6 @@ a {
   border: 0;
 }
 
-/* 高度自動（Datawrapper 用）：外框不固定比例，高度跟著圖表實際高度
-   使用方式：class="chart-frame chart-frame--auto"
-   初始高度 400px，圖表載入後由 js/main.js 依 Datawrapper 回傳的高度調整 */
 .chart-frame--auto {
   aspect-ratio: auto;
   max-height: none;
@@ -427,7 +442,37 @@ a {
   height: 400px;
 }
 
-/* 還沒放圖表時（src 仍是 about:blank）顯示提示框 */
+/* Q1 KPI 視覺卡 */
+.chart-frame--kpi {
+  aspect-ratio: auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+}
+
+.kpi-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 36px);
+  min-height: 360px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 247, 0.94);
+}
+
+.kpi-board--snapshot {
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.kpi-snapshot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 2px);
+}
+
 .chart-placeholder {
   display: none;
   position: absolute;
@@ -469,7 +514,6 @@ a {
   margin-top: 8px;
 }
 
-/* 捲動的文字段落 */
 .step {
   min-height: 100vh;
   min-height: 100svh;
@@ -549,7 +593,8 @@ a {
     max-height: 45svh;
   }
 
-  .chart-frame--auto {
+  .chart-frame--auto,
+  .chart-frame--kpi {
     max-height: none;
   }
 
@@ -593,44 +638,4 @@ a {
   html {
     scroll-behavior: auto;
   }
-}
-/* ============================================================
-   背景光影動態：雙暖光暈漂移（不干擾圖表與文字）
-   ============================================================ */
-body {
-  position: relative;
-  background: #fdf8ea;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(242, 194, 66, 0.34) 0%, rgba(242, 194, 66, 0) 46%),
-    radial-gradient(circle at 82% 70%, rgba(217, 138, 28, 0.24) 0%, rgba(217, 138, 28, 0) 50%);
-  filter: blur(48px);
-  animation: honeyAuraDrift 16s ease-in-out infinite alternate;
-}
-
-@keyframes honeyAuraDrift {
-  0% {
-    transform: translate3d(-3%, -2%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, 3%, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(-2%, 5%, 0) scale(0.98);
-  }
-}
-
-/* 確保主要內容疊在光暈上方 */
-.hero,
-main,
-.site-footer {
-  position: relative;
-  z-index: 1;
 }
