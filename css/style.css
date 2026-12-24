@@ -1023,3 +1023,24 @@ button,
     animation: none !important;
   }
 }
+.bee-flight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flying-bee {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  transform: translate3d(84vw, 24vh, 0);
+  filter: drop-shadow(0 4px 8px rgba(100, 68, 10, 0.28));
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
