@@ -556,10 +556,24 @@
     <p>作者：林昀臻｜視覺設計期末作品｜2026</p>
   </footer>
 
-  <!-- 定點停靠小蜜蜂 -->
+ <!-- 定點停靠小蜜蜂（依閱讀動線切換位置） -->
   <div class="bee-flight-layer" aria-hidden="true">
     <div id="flyingBee" class="flying-bee" data-stage="hero">
-      ...
+      <div class="bee-bob">
+        <svg viewBox="0 0 36 36" width="32" height="32">
+          <!-- 翅膀 -->
+          <g class="bee-wing">
+            <ellipse cx="15" cy="11" rx="6.5" ry="4" fill="rgba(255,255,255,0.92)" stroke="#1f2328" stroke-width="1.2" transform="rotate(-25 15 11)" />
+            <ellipse cx="21" cy="11" rx="5.5" ry="3.5" fill="rgba(255,255,255,0.92)" stroke="#1f2328" stroke-width="1.2" transform="rotate(25 21 11)" />
+          </g>
+          <!-- 身體與條紋 -->
+          <ellipse cx="18" cy="19" rx="10" ry="7" fill="#f2c242" stroke="#1f2328" stroke-width="1.6" />
+          <line x1="14" y1="12.5" x2="14" y2="25.5" stroke="#1f2328" stroke-width="2.4" />
+          <line x1="19" y1="12.2" x2="19" y2="25.8" stroke="#1f2328" stroke-width="2.4" />
+          <!-- 眼睛 -->
+          <circle cx="24" cy="17.5" r="1.4" fill="#1f2328" />
+        </svg>
+      </div>
     </div>
   </div>
 
