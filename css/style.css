@@ -801,3 +801,158 @@ a {
   color: var(--ink-soft);
   margin-top: 8px;
 }
+/* ============================================================
+   Q3 蜂巢比例填色卡（CCD 21.66% vs. 其他 78.34%）
+   ============================================================ */
+.q3-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 28px);
+  min-height: 340px;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 247, 0.95);
+}
+
+.q3-head {
+  text-align: center;
+}
+
+.q3-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.q3-title {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.q3-title strong {
+  color: #c86b28;
+}
+
+.q3-hive-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 12px);
+  flex-wrap: nowrap;
+}
+
+.q3-hex {
+  width: clamp(50px, 8.5vw, 88px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.q3-hex polygon {
+  fill: rgba(246, 238, 214, 0.45);
+  stroke: #d8cca8;
+  stroke-width: 3;
+  transition: transform 0.25s ease;
+}
+
+.q3-hex.is-filled polygon {
+  fill: #f0c859;
+  stroke: #c88a1e;
+  stroke-width: 3.5;
+}
+
+.q3-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.q3-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ede5ce;
+}
+
+.q3-bar-ccd {
+  background: #d98a1c;
+}
+
+.q3-bar-other {
+  background: #e5dec9;
+}
+
+.q3-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.q3-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.q3-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.q3-dot--ccd::before {
+  background: #d98a1c;
+}
+
+.q3-dot--other::before {
+  background: #d8cca8;
+}
+
+.q3-dot strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.q3-caption {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .q3-board {
+    min-height: 0;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .q3-hex {
+    width: 52px;
+  }
+}
+
+/* ============================================================
+   自訂小蜜蜂鼠標（免圖片檔，直接用內嵌 SVG）
+   ============================================================ */
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><ellipse cx='12' cy='9' rx='5' ry='3.5' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(-25 12 9)'/><ellipse cx='16' cy='9' rx='4.5' ry='3' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(25 16 9)'/><ellipse cx='14' cy='15' rx='8' ry='5.5' fill='%23f2c242' stroke='%231f2328' stroke-width='1.5'/><line x1='11' y1='10' x2='11' y2='20' stroke='%231f2328' stroke-width='2'/><line x1='15' y1='9.8' x2='15' y2='20.2' stroke='%231f2328' stroke-width='2'/><circle cx='19.2' cy='13.8' r='1.1' fill='%231f2328'/></svg>") 14 14, auto;
+}
+
+a,
+button,
+.progress-dot,
+.q2-tab {
+  cursor: pointer;
+}
