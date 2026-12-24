@@ -956,23 +956,30 @@ button,
     padding: 13px 15px;
   }
 }
-/* --- Q1 手機版：縮小五個輔助項、凸顯瓦蟎主角 --- */
+/* --- Q1 手機版：拉寬瓦蟎區域吃滿剩餘空間並正中對齊 --- */
   .kpi-board {
-    min-height: 0;
-    padding: 16px 14px;
-    gap: 14px;
+    min-height: 250px;
+    padding: 18px 14px 14px;
+    gap: 12px;
+    justify-content: space-between;
   }
 
   .kpi-hero {
-    gap: 14px;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0;
   }
 
   .kpi-hex-img {
-    width: 72px;
+    width: 82px;
   }
 
   .kpi-number {
-    font-size: 52px;
+    font-size: 56px;
   }
 
   .kpi-sublist {
@@ -995,7 +1002,6 @@ button,
   .kpi-subitem strong {
     font-size: 12px;
   }
-
   /* --- Q3 手機版：放大蜂巢格與卡片視覺高度 --- */
   .q3-board {
     min-height: 220px;
