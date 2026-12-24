@@ -126,36 +126,70 @@ document.addEventListener("click", (event) => {
 });
 
 /* ============================================================
-   領航小蜜蜂：依頁面捲動進度沿著 #beePath 飛行
+   方案 B：小蜜蜂依目前段落（Hero / Q1 / Q2 / Q3 / 結論）定點停靠
    ============================================================ */
 (() => {
-  const path = document.getElementById("beePath");
   const bee = document.getElementById("flyingBee");
-  if (!path || !bee) return;
+  if (!bee) return;
 
-  const pathLength = path.getTotalLength();
-
-  const updateBee = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
-
-    // 取得目前位置與稍前一點點的位置，計算朝向角度
-    const point = path.getPointAtLength(progress * pathLength);
-    const nextPoint = path.getPointAtLength(Math.min(progress + 0.01, 1) * pathLength);
-
-    // 轉成實際螢幕座標（對應 viewBox="0 0 100 1000"）
-    const x = (point.x / 100) * window.innerWidth;
-    const y = (point.y / 1000) * window.innerHeight;
-    const angle = Math.atan2(
-      ((nextPoint.y - point.y) / 1000) * window.innerHeight,
-      ((nextPoint.x - point.x) / 100) * window.innerWidth
-    ) * (180 / Math.PI);
-
-    bee.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle * 0.25}deg)`;
+  // 各段落停靠座標（x, y 為視窗比例；tilt 為輕微轉向角度）
+  const anchors = {
+    hero: { x: 0.84, y: 0.24, tilt: -12 },
+    q1: { x: 0.56, y: 0.22, tilt: 8 },
+    q2: { x: 0.58, y: 0.25, tilt: -6 },
+    q3: { x: 0.24, y: 0.34, tilt: 14 },
+    conclusion: { x: 0.82, y: 0.78, tilt: -10 }
   };
 
-  window.addEventListener("scroll", updateBee, { passive: true });
-  window.addEventListener("resize", updateBee);
-  updateBee();
+  const getStage = () => {
+    const activeStep = document.querySelector(".step.is-active");
+    if (activeStep) {
+      const slot = Number(activeStep.dataset.slot ?? activeStep.dataset.step ?? 0);
+      if (slot === 0) return "q1";
+      if (slot === 1) return "q2";
+      if (slot === 2) return "q3";
+    }
+
+    const conclusion = document.getElementById("conclusion");
+    if (conclusion) {
+      const rect = conclusion.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.55) return "conclusion";
+    }
+
+    const story = document.querySelector(".story");
+    if (story) {
+      const rect = story.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.45 && rect.bottom > window.innerHeight * 0.35) {
+        return "q1";
+      }
+    }
+
+    return "hero";
+  };
+
+  const moveBee = () => {
+    const stage = getStage();
+    const spot = anchors[stage] || anchors.hero;
+    const isMobile = window.innerWidth <= 767;
+
+    // 手機版固定收在右上角邊緣，避免蓋到置頂圖表卡
+    const ratioX = isMobile ? 0.92 : spot.x;
+    const ratioY = isMobile ? 0.14 : spot.y;
+
+    const x = Math.round(window.innerWidth * ratioX);
+    const y = Math.round(window.innerHeight * ratioY);
+
+    bee.dataset.stage = stage;
+    bee.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${spot.tilt}deg)`;
+  };
+
+  window.addEventListener("scroll", moveBee, { passive: true });
+  window.addEventListener("resize", moveBee);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".progress-dot, .q2-tab")) {
+      requestAnimationFrame(moveBee);
+    }
+  });
+
+  moveBee();
 })();

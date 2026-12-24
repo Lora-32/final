@@ -560,28 +560,20 @@
 </body>
 </html>
 
-<!-- 領航小蜜蜂飛行軌跡（固定在背景邊緣，不干擾點擊） -->
+<!-- 定點停靠小蜜蜂（隨段落切換飛至對應位置） -->
 <div class="bee-flight-layer" aria-hidden="true">
-  <svg class="bee-flight-svg" viewBox="0 0 100 1000" preserveAspectRatio="none">
-    <!-- 極淡的 S 型虛線飛行軌跡 -->
-    <path id="beePath" d="M 88 20 C 96 180, 76 300, 88 460 C 98 620, 78 760, 88 960"
-          fill="none" stroke="#c88a1e" stroke-opacity="0.28" stroke-width="1.5"
-          stroke-dasharray="6 8" vector-effect="non-scaling-stroke" />
-  </svg>
-  <!-- 跟著軌跡飛的小蜜蜂 -->
-  <div id="flyingBee" class="flying-bee">
-    <svg viewBox="0 0 36 36" width="30" height="30">
-      <!-- 翅膀（帶拍動動畫） -->
-      <g class="bee-wing">
-        <ellipse cx="15" cy="11" rx="6.5" ry="4" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(-25 15 11)"/>
-        <ellipse cx="21" cy="11" rx="5.5" ry="3.5" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(25 21 11)"/>
-      </g>
-      <!-- 身體 -->
-      <ellipse cx="18" cy="19" rx="10" ry="7" fill="#f2c242" stroke="#1f2328" stroke-width="1.6"/>
-      <line x1="14" y1="12.5" x2="14" y2="25.5" stroke="#1f2328" stroke-width="2.4"/>
-      <line x1="19" y1="12.2" x2="19" y2="25.8" stroke="#1f2328" stroke-width="2.4"/>
-      <!-- 眼睛 -->
-      <circle cx="24" cy="17.5" r="1.4" fill="#1f2328"/>
-    </svg>
+  <div id="flyingBee" class="flying-bee" data-stage="hero">
+    <div class="bee-bob">
+      <svg viewBox="0 0 36 36" width="32" height="32">
+        <g class="bee-wing">
+          <ellipse cx="15" cy="11" rx="6.5" ry="4" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(-25 15 11)" />
+          <ellipse cx="21" cy="11" rx="5.5" ry="3.5" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(25 21 11)" />
+        </g>
+        <ellipse cx="18" cy="19" rx="10" ry="7" fill="#f2c242" stroke="#1f2328" stroke-width="1.6" />
+        <line x1="14" y1="12.5" x2="14" y2="25.5" stroke="#1f2328" stroke-width="2.4" />
+        <line x1="19" y1="12.2" x2="19" y2="25.8" stroke="#1f2328" stroke-width="2.4" />
+        <circle cx="24" cy="17.5" r="1.4" fill="#1f2328" />
+      </svg>
+    </div>
   </div>
 </div>
