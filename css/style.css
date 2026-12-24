@@ -954,3 +954,32 @@ button,
     scroll-behavior: auto;
   }
 }
+/* ============================================================
+   背景局部遮罩紋理：低對比六角形蜂巢線稿（角落淡入）
+   ============================================================ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  /* 極淡琥珀色六角形線稿，免外連圖片 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'%3E%3Cpath d='M16 2h32l14 26-14 26H16L2 28Z' fill='none' stroke='%23c88a1e' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 88px 77px;
+  /* 只在左上與右下角落浮現，中央圖表閱讀區保持乾淨 */
+  -webkit-mask-image:
+    radial-gradient(circle at 0% 10%, #000 0%, transparent 42%),
+    radial-gradient(circle at 100% 90%, #000 0%, transparent 46%);
+  mask-image:
+    radial-gradient(circle at 0% 10%, #000 0%, transparent 42%),
+    radial-gradient(circle at 100% 90%, #000 0%, transparent 46%);
+  transition: opacity 0.6s ease;
+}
+
+@media (max-width: 767px) {
+  body::after {
+    opacity: 0.3;
+    background-size: 64px 56px;
+  }
+}
