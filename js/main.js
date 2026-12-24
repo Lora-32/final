@@ -124,3 +124,38 @@ document.addEventListener("click", (event) => {
     panel.classList.toggle("is-active", panel.dataset.q2Panel === view);
   });
 });
+
+/* ============================================================
+   領航小蜜蜂：依頁面捲動進度沿著 #beePath 飛行
+   ============================================================ */
+(() => {
+  const path = document.getElementById("beePath");
+  const bee = document.getElementById("flyingBee");
+  if (!path || !bee) return;
+
+  const pathLength = path.getTotalLength();
+
+  const updateBee = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+    // 取得目前位置與稍前一點點的位置，計算朝向角度
+    const point = path.getPointAtLength(progress * pathLength);
+    const nextPoint = path.getPointAtLength(Math.min(progress + 0.01, 1) * pathLength);
+
+    // 轉成實際螢幕座標（對應 viewBox="0 0 100 1000"）
+    const x = (point.x / 100) * window.innerWidth;
+    const y = (point.y / 1000) * window.innerHeight;
+    const angle = Math.atan2(
+      ((nextPoint.y - point.y) / 1000) * window.innerHeight,
+      ((nextPoint.x - point.x) / 100) * window.innerWidth
+    ) * (180 / Math.PI);
+
+    bee.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle * 0.25}deg)`;
+  };
+
+  window.addEventListener("scroll", updateBee, { passive: true });
+  window.addEventListener("resize", updateBee);
+  updateBee();
+})();
