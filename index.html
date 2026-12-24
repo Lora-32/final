@@ -402,40 +402,44 @@
             <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
           </figure>
 
-         <!-- 圖表 Q3：趨勢或關係（蜂巢框比例填色卡＋21.66% 反差） -->
+        <!-- 圖表 Q3：趨勢或關係（蜂巢群比例卡＋Q1 5 圖示） -->
           <figure class="chart-slot" data-slot="2">
             <figcaption class="chart-kicker">Q3｜趨勢或關係</figcaption>
             <div class="chart-frame chart-frame--kpi">
               <div class="q3-board">
                 <div class="q3-head">
-                  <span class="q3-tag">破除迷思｜CCD 佔總損失比例</span>
                   <h3 class="q3-title">僅占約 <strong>1/5</strong>，並非主要原因</h3>
                 </div>
 
-                <!-- 5 格六角形蜂巢比例卡：1 格填色 (21.66%) vs. 4 格留白 (78.34%) -->
-                <div class="q3-hive-row" role="img" aria-label="五個蜂巢格中僅約一格填色，代表 CCD 僅占總損失 21.66%，其餘 78.34% 為其他因素">
-                  <!-- 第 1 格：CCD Lost 填色 -->
-                  <svg class="q3-hex is-filled" viewBox="0 0 100 88" aria-hidden="true">
-                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
-                    <text x="50" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2328">CCD</text>
-                    <text x="50" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">21.66%</text>
-                  </svg>
-                  <!-- 第 2～5 格：其他損失原因 -->
-                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
-                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
-                  </svg>
-                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
-                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
-                  </svg>
-                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
-                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
-                  </svg>
-                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
-                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
+                <!-- 拼成一塊的蜂巢群：1 格填色 (21.66%) + 4 格留白 -->
+                <div class="q3-cluster-wrap" role="img" aria-label="蜂巢群中一格標示 CCD 21.66%，其餘四格為其他因素">
+                  <svg class="q3-cluster" viewBox="0 0 360 220" aria-hidden="true">
+                    <!-- 左上 -->
+                    <g class="q3-cell">
+                      <polygon points="94,18 134,18 154,53 134,88 94,88 74,53" />
+                    </g>
+                    <!-- 右上 -->
+                    <g class="q3-cell">
+                      <polygon points="226,18 266,18 286,53 266,88 226,88 206,53" />
+                    </g>
+                    <!-- 中心（CCD 填色） -->
+                    <g class="q3-cell is-filled">
+                      <polygon points="160,57 200,57 220,92 200,127 160,127 140,92" />
+                      <text x="180" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1f2328">CCD</text>
+                      <text x="180" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">21.66%</text>
+                    </g>
+                    <!-- 左下 -->
+                    <g class="q3-cell">
+                      <polygon points="94,126 134,126 154,161 134,196 94,196 74,161" />
+                    </g>
+                    <!-- 右下 -->
+                    <g class="q3-cell">
+                      <polygon points="226,126 266,126 286,161 266,196 226,196 206,161" />
+                    </g>
                   </svg>
                 </div>
 
-                <!-- 下方對照條：精準呈現 21.66% vs 78.34% -->
+                <!-- 比例條與圖示對照 -->
                 <div class="q3-bar-wrap">
                   <div class="q3-bar">
                     <div class="q3-bar-ccd" style="width: 21.66%;"></div>
@@ -443,11 +447,34 @@
                   </div>
                   <div class="q3-legend">
                     <span class="q3-dot q3-dot--ccd">CCD Lost <strong>21.66%</strong></span>
-                    <span class="q3-dot q3-dot--other">其他損失原因 <strong>78.34%</strong></span>
+                    <div class="q3-icons" aria-label="其他損失原因：害蟲、農藥、未知、病毒、其他">
+                      <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M5 17c2-4 5-6 7-2s5 2 7-3" stroke-linecap="round"/>
+                        <circle cx="7" cy="14" r="1.2" fill="currentColor" stroke="none"/>
+                        <circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/>
+                        <circle cx="17" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+                      </svg>
+                      <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M9 6h6l1 4v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l1-4Z"/>
+                        <path d="M12 3v3M16 7h4M18 5l2 2-2 2"/>
+                      </svg>
+                      <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M9.8 9.2a2.4 2.4 0 0 1 4.4 1.3c0 1.8-2.2 2.2-2.2 3.8" stroke-linecap="round"/>
+                        <circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/>
+                      </svg>
+                      <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke-linecap="round"/>
+                      </svg>
+                      <svg class="kpi-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 3v2.5M12 18.5V21M4.2 7.5l2.2 1.3M17.6 15.2l2.2 1.3M19.8 7.5l-2.2 1.3M6.4 15.2l-2.2 1.3" stroke-linecap="round"/>
+                      </svg>
+                      <strong>78.34%</strong>
+                    </div>
                   </div>
                 </div>
-
-                <p class="q3-caption">近 8 成蜂群損失來自瓦蟎、害蟲、農藥與季節交替等其他因素；CCD（蜂群崩潰失調症）並未過半。</p>
               </div>
             </div>
             <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
