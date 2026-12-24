@@ -402,7 +402,7 @@
             <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
           </figure>
 
- <!-- 圖表 Q3：趨勢或關係（精簡蜂巢式排列＋CCD 偏左） -->
+<!-- 圖表 Q3：趨勢或關係（蜂巢框比例填色卡＋21.66% 反差） -->
           <figure class="chart-slot" data-slot="2">
             <figcaption class="chart-kicker">Q3｜趨勢或關係</figcaption>
             <div class="chart-frame chart-frame--kpi">
@@ -411,33 +411,30 @@
                   <h3 class="q3-title">僅占約 <strong>1/5</strong>，並非主要原因</h3>
                 </div>
 
-                <!-- 5 顆蜂巢交錯緊密排列（CCD 在偏左） -->
-                <div class="q3-hive-cluster" role="img" aria-label="五顆蜂巢緊密排列，偏左 CCD 佔 21.66%，其餘 78.34% 為其他原因">
-                  <svg class="q3-cluster-svg" viewBox="0 0 380 184" aria-hidden="true">
-                    <!-- 偏左：CCD 蜂巢 -->
-                    <g class="q3-cell is-filled">
-                      <polygon points="48,14 96,14 120,56 96,98 48,98 24,56" />
-                      <text x="72" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2328">CCD</text>
-                      <text x="72" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">21.66%</text>
-                    </g>
-
-                    <!-- 右側緊密蜂巢群（交錯咬合） -->
-                    <g class="q3-cell">
-                      <polygon points="124,14 172,14 196,56 172,98 124,98 100,56" />
-                    </g>
-                    <g class="q3-cell">
-                      <polygon points="200,14 248,14 272,56 248,98 200,98 176,56" />
-                    </g>
-                    <g class="q3-cell">
-                      <polygon points="162,82 210,82 234,124 210,166 162,166 138,124" />
-                    </g>
-                    <g class="q3-cell">
-                      <polygon points="238,82 286,82 310,124 286,166 238,166 214,124" />
-                    </g>
+                <!-- 5 格六角形蜂巢比例卡：1 格填色 (21.66%) vs. 4 格留白 (78.34%) -->
+                <div class="q3-hive-row" role="img" aria-label="五個蜂巢格中僅約一格填色，代表 CCD 僅占總損失 21.66%，其餘 78.34% 為其他因素">
+                  <!-- 第 1 格：CCD Lost 填色 -->
+                  <svg class="q3-hex is-filled" viewBox="0 0 100 88" aria-hidden="true">
+                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
+                    <text x="50" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2328">CCD</text>
+                    <text x="50" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">21.66%</text>
+                  </svg>
+                  <!-- 第 2～5 格：其他損失原因 -->
+                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
+                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
+                  </svg>
+                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
+                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
+                  </svg>
+                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
+                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
+                  </svg>
+                  <svg class="q3-hex" viewBox="0 0 100 88" aria-hidden="true">
+                    <polygon points="25,4 75,4 96,44 75,84 25,84 4,44" />
                   </svg>
                 </div>
 
-                <!-- 比例對照條 -->
+                <!-- 下方對照條：精準呈現 21.66% vs 78.34% -->
                 <div class="q3-bar-wrap">
                   <div class="q3-bar">
                     <div class="q3-bar-ccd" style="width: 21.66%;"></div>
