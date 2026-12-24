@@ -578,21 +578,20 @@
   </div>
 
   <script src="js/main.js"></script>
-    <script>
+  <script>
 (() => {
   const bee = document.getElementById("flyingBee");
   if (!bee) return;
 
-  // 依閱讀動線定義停靠點（x, y 為視窗比例；side: 'left' 靠圖表、'right' 靠文字）
   const stops = {
-    heroBg:   { x: 0.12, y: 0.16, tilt: 14 },   // 0. 背景左上開場
-    q1Chart:  { x: 0.56, y: 0.24, tilt: 8 },    // 1. 第一部分（Q1）圖表側
-    q1Text:   { x: 0.92, y: 0.34, tilt: -10 },  // 2. 第一部分（Q1）文字側
-    q2Chart:  { x: 0.56, y: 0.24, tilt: 8 },    // 3. 第二部分（Q2）圖表側
-    q2Text:   { x: 0.92, y: 0.36, tilt: -10 },  // 4. 第二部分（Q2）文字側
-    q3Chart:  { x: 0.14, y: 0.26, tilt: 14 },   // 5. 第三部分（Q3）圖表側
-    q3Text:   { x: 0.92, y: 0.36, tilt: -10 },  // 6. 第三部分（Q3）文字側
-    outro:    { x: 0.86, y: 0.78, tilt: -12 }   // 7. 結論／頁尾
+    heroBg:   { x: 0.12, y: 0.16, tilt: 14 },
+    q1Chart:  { x: 0.56, y: 0.24, tilt: 8 },
+    q1Text:   { x: 0.92, y: 0.34, tilt: -10 },
+    q2Chart:  { x: 0.56, y: 0.24, tilt: 8 },
+    q2Text:   { x: 0.92, y: 0.36, tilt: -10 },
+    q3Chart:  { x: 0.14, y: 0.26, tilt: 14 },
+    q3Text:   { x: 0.92, y: 0.36, tilt: -10 },
+    outro:    { x: 0.86, y: 0.78, tilt: -12 }
   };
 
   const getAnchorFromDOM = (key) => {
@@ -600,7 +599,6 @@
     const vh = window.innerHeight || 800;
     const vw = window.innerWidth || 1200;
 
-    // 手機版：圖表固定上方，文字在下方，改用安全邊緣避免遮住置頂列
     if (isMobile) {
       const mobileMap = {
         heroBg:  { x: 0.12, y: 0.14, tilt: 14 },
@@ -616,9 +614,10 @@
       return { x: vw * m.x, y: vh * m.y, tilt: m.tilt };
     }
 
-    // 桌機／平板：盡量貼近實際的圖表卡或文字卡邊緣
     const activeStep = document.querySelector(".step.is-active");
-    const activeGraphic = document.querySelector(".chart-slot.is-active .kpi-board, .chart-slot.is-active .q2-board, .chart-slot.is-active .q3-board, .chart-slot.is-active .chart-frame");
+    const activeGraphic = document.querySelector(
+      ".chart-slot.is-active .kpi-board, .chart-slot.is-active .q2-board, .chart-slot.is-active .q3-board, .chart-slot.is-active .chart-frame"
+    );
 
     if ((key === "q1Chart" || key === "q2Chart" || key === "q3Chart") && activeGraphic) {
       const r = activeGraphic.getBoundingClientRect();
@@ -643,7 +642,6 @@
     const vh = window.innerHeight || 800;
     const scrollY = window.scrollY || window.pageYOffset || 0;
 
-    // 還在最上方 Hero 區時，停在背景左上
     const story = document.querySelector(".story");
     if (story) {
       const storyTop = story.getBoundingClientRect().top;
@@ -652,13 +650,11 @@
       return "heroBg";
     }
 
-    // 進入結論區
     const conclusion = document.getElementById("conclusion");
     if (conclusion && conclusion.getBoundingClientRect().top < vh * 0.45) {
       return "outro";
     }
 
-    // 依目前啟動的 .step 判斷是第幾部分，再看該 step 在視窗內的進度切「圖表 → 文字」
     const steps = Array.from(document.querySelectorAll(".step"));
     let activeIdx = steps.findIndex((el) => el.classList.contains("is-active"));
     if (activeIdx === -1 && steps.length) {
@@ -674,16 +670,17 @@
 
     if (stepEl) {
       const r = stepEl.getBoundingClientRect();
-      // 該段落已捲過一半以上，視角重心轉向右側文字卡
       const progressInStep = (vh * 0.5 - r.top) / Math.max(r.height, 1);
-      isTextPhase = progressInStep >= 0.35;
+      isTextPhase = progressInStep >= 0.42;
     }
 
     return isTextPhase ? `${part}Text` : `${part}Chart`;
   };
 
-  let lastKey = "";
-  const moveBee = () => {
+  let currentKey = "";
+  let moveTimer = null;
+
+  const applyBeeMove = () => {
     const key = resolveKey();
     const pos = getAnchorFromDOM(key);
     bee.dataset.stage = key;
@@ -692,29 +689,29 @@
       `translate3d(${Math.round(pos.x)}px, ${Math.round(pos.y)}px, 0) rotate(${pos.tilt}deg)`,
       "important"
     );
-    lastKey = key;
+    currentKey = key;
   };
 
-  let rafId = null;
-  const scheduleMove = () => {
-    if (rafId) return;
-    rafId = requestAnimationFrame(() => {
-      rafId = null;
-      moveBee();
-    });
+  const scheduleMove = (delay = 420) => {
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(() => {
+      requestAnimationFrame(applyBeeMove);
+    }, delay);
   };
 
-  window.addEventListener("scroll", scheduleMove, { passive: true });
-  window.addEventListener("resize", scheduleMove);
+  window.addEventListener("scroll", () => scheduleMove(420), { passive: true });
+  window.addEventListener("resize", () => scheduleMove(260));
   document.addEventListener("click", (e) => {
     if (e.target.closest(".progress-dot, .q2-tab")) {
-      setTimeout(moveBee, 120);
-      setTimeout(moveBee, 450);
+      scheduleMove(300);
+      setTimeout(() => {
+        if (resolveKey() !== currentKey) applyBeeMove();
+      }, 750);
     }
   });
 
-  moveBee();
-  setTimeout(moveBee, 300);
+  // 首次進站先直接停在起點，後續捲動才延遲飛走
+  applyBeeMove();
 })();
 </script>
 
