@@ -106,3 +106,21 @@
     mobileQuery.addListener(setupObserver); // 舊版 Safari
   }
 })();
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest(".q2-tab");
+  if (!tab) return;
+
+  const board = tab.closest(".q2-board");
+  const view = tab.dataset.q2View;
+  if (!board || !view) return;
+
+  board.querySelectorAll(".q2-tab").forEach((btn) => {
+    const active = btn === tab;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  board.querySelectorAll(".q2-panel").forEach((panel) => {
+    panel.classList.toggle("is-active", panel.dataset.q2Panel === view);
+  });
+});
