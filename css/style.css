@@ -43,6 +43,7 @@ body {
   font-size: 18px;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><ellipse cx='12' cy='9' rx='5' ry='3.5' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(-25 12 9)'/><ellipse cx='16' cy='9' rx='4.5' ry='3' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(25 16 9)'/><ellipse cx='14' cy='15' rx='8' ry='5.5' fill='%23f2c242' stroke='%231f2328' stroke-width='1.5'/><line x1='11' y1='10' x2='11' y2='20' stroke='%231f2328' stroke-width='2'/><line x1='15' y1='9.8' x2='15' y2='20.2' stroke='%231f2328' stroke-width='2'/><circle cx='19.2' cy='13.8' r='1.1' fill='%231f2328'/></svg>") 14 14, auto;
 }
 
 /* 背景光影動態：雙暖光暈漂移（不干擾圖表與文字） */
@@ -105,8 +106,12 @@ p + p {
   margin-top: 1em;
 }
 
-a {
+a,
+button,
+.progress-dot,
+.q2-tab {
   color: inherit;
+  cursor: pointer;
 }
 
 .label {
@@ -374,7 +379,6 @@ a {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px 14px;
-  cursor: pointer;
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
@@ -440,37 +444,6 @@ a {
 .chart-frame--auto iframe {
   position: static;
   height: 400px;
-}
-
-/* Q1 KPI 視覺卡 */
-.chart-frame--kpi {
-  aspect-ratio: auto;
-  max-height: none;
-  overflow: visible;
-  background: transparent;
-}
-
-.kpi-board {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(20px, 3vw, 36px);
-  min-height: 360px;
-  padding: clamp(24px, 4vw, 44px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(255, 253, 247, 0.94);
-}
-
-.kpi-board--snapshot {
-  padding: clamp(16px, 3vw, 28px);
-}
-
-.kpi-snapshot-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: calc(var(--radius) - 2px);
 }
 
 .chart-placeholder {
@@ -542,106 +515,38 @@ a {
 }
 
 /* ============================================================
-   平板（768–1023px）：左右各半
-   ============================================================ */
-@media (max-width: 1023px) {
-  body {
-    font-size: 17px;
-  }
-
-  .story {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px;
-  }
-}
-
-/* ============================================================
-   手機（767px 以下）：圖表固定在上方，文字卡片在下方捲動
-   ============================================================ */
-@media (max-width: 767px) {
-  body {
-    font-size: 16px;
-  }
-
-  .story {
-    display: block;
-    padding: 0 16px;
-  }
-
-  .graphic {
-    height: auto;
-    z-index: 2;
-    margin: 0 -16px;
-    padding: 12px 16px 10px;
-    gap: 8px;
-    background: rgba(255, 253, 247, 0.96);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 10px 12px -12px rgba(0, 0, 0, 0.3);
-  }
-
-  .progress-dot {
-    font-size: 12px;
-    padding: 2px 10px;
-  }
-
-  .chart-kicker {
-    display: none;
-  }
-
-  .chart-frame {
-    max-height: 45vh;
-    max-height: 45svh;
-  }
-
-  .chart-frame--auto,
-  .chart-frame--kpi {
-    max-height: none;
-  }
-
-  .chart-note {
-    font-size: 12px;
-    margin-top: 4px;
-  }
-
-  .step {
-    min-height: 85vh;
-    min-height: 85svh;
-    padding: 6vh 0;
-  }
-
-  .js .step-card,
-  .step-card {
-    opacity: 1;
-    background: rgba(255, 253, 247, 0.96);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  }
-
-  .js .step:not(.is-active) .step-card {
-    opacity: 0.55;
-  }
-}
-
-/* ============================================================
-   尊重「減少動態效果」的系統設定
-   ============================================================ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-}
-/* ============================================================
    Q1 純文字/向量 KPI 視覺卡
    ============================================================ */
+.chart-frame--kpi {
+  aspect-ratio: auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+}
+
+.kpi-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 36px);
+  min-height: 360px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 247, 0.94);
+}
+
+.kpi-board--snapshot {
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.kpi-snapshot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 2px);
+}
+
 .kpi-hero {
   display: flex;
   align-items: center;
@@ -690,8 +595,8 @@ a {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 14px;
-  padding-top: 20px;
+  gap: 12px 16px;
+  padding-top: 22px;
   border-top: 1px solid var(--line);
 }
 
@@ -699,51 +604,27 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 13px 16px;
   border-radius: 8px;
   background: rgba(246, 238, 214, 0.45);
-  font-size: 13px;
+  font-size: 15.5px;
   color: var(--ink-soft);
 }
 
 .kpi-mini-icon {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   color: var(--accent);
   flex-shrink: 0;
 }
 
 .kpi-subitem strong {
   margin-left: auto;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 767px) {
-  .kpi-hex-img {
-    width: 64px;
-  }
-
-  .kpi-number {
-    font-size: 48px;
-  }
-
-  .kpi-sublist {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding-top: 12px;
-  }
-
-  .kpi-subitem {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
-  .kpi-subitem strong {
-    font-size: 13px;
-  }
-}
 /* ============================================================
    Q2 SVG 向量圖與分頁樣式
    ============================================================ */
@@ -772,7 +653,6 @@ a {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 5px 14px;
-  cursor: pointer;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
 
@@ -932,54 +812,88 @@ a {
   text-align: center;
 }
 
-@media (max-width: 767px) {
-  .q3-board {
-    min-height: 0;
-    padding: 18px 14px;
-    gap: 14px;
+/* ============================================================
+   平板（768–1023px）：左右各半
+   ============================================================ */
+@media (max-width: 1023px) {
+  body {
+    font-size: 17px;
   }
 
-  .q3-hex {
-    width: 52px;
+  .story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
   }
 }
 
 /* ============================================================
-   自訂小蜜蜂鼠標（免圖片檔，直接用內嵌 SVG）
+   手機（767px 以下）：圖表固定在上方，文字卡片在下方捲動
    ============================================================ */
-body {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><ellipse cx='12' cy='9' rx='5' ry='3.5' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(-25 12 9)'/><ellipse cx='16' cy='9' rx='4.5' ry='3' fill='rgba(255,255,255,0.85)' stroke='%231f2328' stroke-width='1.2' transform='rotate(25 16 9)'/><ellipse cx='14' cy='15' rx='8' ry='5.5' fill='%23f2c242' stroke='%231f2328' stroke-width='1.5'/><line x1='11' y1='10' x2='11' y2='20' stroke='%231f2328' stroke-width='2'/><line x1='15' y1='9.8' x2='15' y2='20.2' stroke='%231f2328' stroke-width='2'/><circle cx='19.2' cy='13.8' r='1.1' fill='%231f2328'/></svg>") 14 14, auto;
-}
-
-a,
-button,
-.progress-dot,
-.q2-tab {
-  cursor: pointer;
-}
-/* ============================================================
-   微調：桌機 Q1 五小項放大 ＋ 手機 Q1/Q2/Q3 與結論字級縮小
-   ============================================================ */
-.kpi-sublist {
-  gap: 12px 16px;
-  padding-top: 22px;
-}
-
-.kpi-subitem {
-  padding: 13px 16px;
-  font-size: 15.5px;
-}
-
-.kpi-mini-icon {
-  width: 22px;
-  height: 22px;
-}
-
-.kpi-subitem strong {
-  font-size: 17px;
-}
-
 @media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+
+  .story {
+    display: block;
+    padding: 0 16px;
+  }
+
+  .graphic {
+    height: auto;
+    z-index: 2;
+    margin: 0 -16px;
+    padding: 12px 16px 10px;
+    gap: 8px;
+    background: rgba(255, 253, 247, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 12px -12px rgba(0, 0, 0, 0.3);
+  }
+
+  .progress-dot {
+    font-size: 11px;
+    padding: 2px 9px;
+  }
+
+  .chart-kicker {
+    display: none;
+  }
+
+  .chart-frame {
+    max-height: 45vh;
+    max-height: 45svh;
+  }
+
+  .chart-frame--auto,
+  .chart-frame--kpi {
+    max-height: none;
+  }
+
+  .chart-note {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .step {
+    min-height: 85vh;
+    min-height: 85svh;
+    padding: 6vh 0;
+  }
+
+  .js .step-card,
+  .step-card {
+    opacity: 1;
+    background: rgba(255, 253, 247, 0.96);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .js .step:not(.is-active) .step-card {
+    opacity: 0.55;
+  }
+
   .step-card h2 {
     font-size: 20px;
     line-height: 1.35;
@@ -990,9 +904,37 @@ button,
     line-height: 1.7;
   }
 
-  .progress-dot {
-    font-size: 11px;
-    padding: 2px 9px;
+  .kpi-hex-img {
+    width: 64px;
+  }
+
+  .kpi-number {
+    font-size: 48px;
+  }
+
+  .kpi-sublist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .kpi-subitem {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .kpi-subitem strong {
+    font-size: 13px;
+  }
+
+  .q3-board {
+    min-height: 0;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .q3-hex {
+    width: 52px;
   }
 
   .q3-title {
@@ -1012,5 +954,21 @@ button,
   .next-steps li {
     font-size: 14px;
     padding: 13px 15px;
+  }
+}
+
+/* ============================================================
+   尊重「減少動態效果」的系統設定
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
