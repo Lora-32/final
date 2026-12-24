@@ -955,47 +955,31 @@ button,
   }
 }
 /* ============================================================
-   桌機版：Q1、Q2、Q3 改為正方形比例卡片
+   桌機版：Q1、Q2、Q3 整體高度縮短約五分之一（約 80%）
    ============================================================ */
 @media (min-width: 768px) {
   .kpi-board,
   .q2-board,
   .q3-board {
-    aspect-ratio: 1 / 1;
+    max-width: 450px;
     width: 100%;
-    max-width: min(100%, 70vh);
     margin: 0 auto;
-    justify-content: space-between;
+    padding: clamp(16px, 2.4vw, 24px);
+    gap: clamp(14px, 2vw, 20px);
+    min-height: 0;
   }
 
-  /* Q1：讓上方瓦蟎主角置中佔據主要視覺，五個小項排在下方 */
-  .kpi-board {
-    justify-content: center;
-    gap: clamp(24px, 3.5vw, 40px);
+  /* Q1 瓦蟎圖示與數字微幅跟著縮放 */
+  .kpi-hex-img {
+    width: clamp(76px, 10vw, 108px);
   }
 
-  .kpi-hero {
-    flex-direction: column;
-    gap: 14px;
-    text-align: center;
+  .kpi-number {
+    font-size: clamp(52px, 7.2vw, 88px);
   }
 
-  .kpi-main {
-    align-items: center;
-  }
-
-  /* Q2：SVG 保持置中於正方形卡片內 */
-  .q2-board {
-    justify-content: center;
-  }
-
-  /* Q3：標題、蜂巢與比例條在正方形內上下置中對齊 */
-  .q3-board {
-    justify-content: center;
-    gap: clamp(24px, 3.5vw, 38px);
-  }
-
+  /* Q3 蜂巢微幅縮放，讓比例一致 */
   .q3-hex {
-    width: clamp(56px, 7.5vw, 92px);
+    width: clamp(44px, 6.8vw, 72px);
   }
 }
