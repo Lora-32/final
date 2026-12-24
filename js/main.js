@@ -193,3 +193,106 @@ document.addEventListener("click", (event) => {
 
   moveBee();
 })();
+
+/* ============================================================
+   方案 B 修正版：依實際進入畫面的區塊飛往對應停靠點
+   ============================================================ */
+(() => {
+  const bee = document.getElementById("flyingBee");
+  if (!bee) return;
+
+  const anchors = {
+    hero:       { x: 0.86, y: 0.22, tilt: -12 },
+    q1:         { x: 0.54, y: 0.20, tilt: 8 },
+    q2:         { x: 0.88, y: 0.26, tilt: -14 },
+    q3:         { x: 0.16, y: 0.30, tilt: 14 },
+    conclusion: { x: 0.84, y: 0.78, tilt: -10 }
+  };
+
+  let forcedStage = null;
+
+  const detectStage = () => {
+    if (forcedStage && anchors[forcedStage]) return forcedStage;
+
+    const vh = window.innerHeight || 800;
+    const mid = vh * 0.45;
+
+    // 1. 先看目前有 .is-active 的 step（最準）
+    const activeStep = document.querySelector(".step.is-active");
+    if (activeStep) {
+      const steps = Array.from(document.querySelectorAll(".step"));
+      const idx = steps.indexOf(activeStep);
+      if (idx === 0) return "q1";
+      if (idx === 1) return "q2";
+      if (idx >= 2) return "q3";
+    }
+
+    // 2. 備援：直接用位置判斷 Hero / Story / Conclusion
+    const conclusion = document.getElementById("conclusion");
+    if (conclusion && conclusion.getBoundingClientRect().top <= mid) {
+      return "conclusion";
+    }
+
+    const steps = Array.from(document.querySelectorAll(".step"));
+    for (let i = 0; i < steps.length; i++) {
+      const r = steps[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= vh * 0.2) {
+        return i === 0 ? "q1" : i === 1 ? "q2" : "q3";
+      }
+    }
+
+    return "hero";
+  };
+
+  const moveBee = () => {
+    const stage = detectStage();
+    const spot = anchors[stage] || anchors.hero;
+    const isMobile = window.innerWidth <= 767;
+
+    const rx = isMobile ? 0.91 : spot.x;
+    const ry = isMobile ? 0.15 : spot.y;
+
+    const x = Math.round(window.innerWidth * rx);
+    const y = Math.round(window.innerHeight * ry);
+
+    bee.dataset.stage = stage;
+    bee.style.setProperty(
+      "transform",
+      `translate3d(${x}px, ${y}px, 0) rotate(${spot.tilt}deg)`,
+      "important"
+    );
+  };
+
+  // 點擊上方 Q1 / Q2 / Q3 進度點時，立刻帶蜜蜂飛過去（短暫鎖定避免捲動瞬間跳回）
+  document.addEventListener("click", (e) => {
+    const dot = e.target.closest(".progress-dot");
+    if (!dot) return;
+    const text = dot.textContent || "";
+    if (text.includes("Q1")) forcedStage = "q1";
+    else if (text.includes("Q2")) forcedStage = "q2";
+    else if (text.includes("Q3")) forcedStage = "q3";
+    moveBee();
+    clearTimeout(window.__beeForceTimer);
+    window.__beeForceTimer = setTimeout(() => {
+      forcedStage = null;
+      moveBee();
+    }, 1200);
+  });
+
+  let ticking = false;
+  const onScrollOrResize = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      moveBee();
+      ticking = false;
+    });
+  };
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize);
+
+  // 初始與延遲各跑一次，確保其他腳本完成 .is-active 標記後也能跟上
+  moveBee();
+  setTimeout(moveBee, 300);
+})();
