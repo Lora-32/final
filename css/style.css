@@ -827,6 +827,34 @@ button,
 }
 
 /* ============================================================
+   桌機與平板（768px 以上）：Q1、Q2、Q3 縮短約五分之一（約 80%）
+   ============================================================ */
+@media (min-width: 768px) {
+  .kpi-board,
+  .q2-board,
+  .q3-board {
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(16px, 2.4vw, 24px);
+    gap: clamp(14px, 2vw, 20px);
+    min-height: 0;
+  }
+
+  .kpi-hex-img {
+    width: clamp(76px, 10vw, 108px);
+  }
+
+  .kpi-number {
+    font-size: clamp(52px, 7.2vw, 88px);
+  }
+
+  .q3-hex {
+    width: clamp(44px, 6.8vw, 72px);
+  }
+}
+
+/* ============================================================
    手機（767px 以下）：圖表固定在上方，文字卡片在下方捲動
    ============================================================ */
 @media (max-width: 767px) {
@@ -860,8 +888,8 @@ button,
   }
 
   .chart-frame {
-    max-height: 45vh;
-    max-height: 45svh;
+    max-height: 36vh;
+    max-height: 36svh;
   }
 
   .chart-frame--auto,
@@ -894,48 +922,72 @@ button,
     opacity: 0.55;
   }
 
-  .kpi-board {
+  .kpi-board,
+  .q2-board,
+  .q3-board {
     min-height: 0;
-    padding: 16px 14px;
-    gap: 14px;
+    padding: 12px 11px;
+    gap: 10px;
+  }
+
+  .kpi-hero {
+    gap: 12px;
   }
 
   .kpi-hex-img {
-    width: 64px;
+    width: 52px;
   }
 
   .kpi-number {
-    font-size: 48px;
+    font-size: 38px;
   }
 
   .kpi-sublist {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding-top: 12px;
+    gap: 6px;
+    padding-top: 9px;
   }
 
   .kpi-subitem {
-    padding: 8px 10px;
-    font-size: 12px;
+    padding: 6px 8px;
+    font-size: 11px;
   }
 
   .kpi-mini-icon {
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
   }
 
   .kpi-subitem strong {
-    font-size: 13px;
+    font-size: 11.5px;
   }
 
-  .q3-board {
-    min-height: 0;
-    padding: 18px 14px;
-    gap: 14px;
+  .q2-svg {
+    max-height: 220px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .q2-caption {
+    font-size: 11.5px;
+    margin-top: 4px;
+  }
+
+  .q3-title {
+    font-size: 16px;
   }
 
   .q3-hex {
-    width: 52px;
+    width: 42px;
+  }
+
+  .q3-bar {
+    height: 11px;
+  }
+
+  .q3-legend {
+    font-size: 11.5px;
   }
 }
 
@@ -952,34 +1004,5 @@ button,
 
   html {
     scroll-behavior: auto;
-  }
-}
-/* ============================================================
-   桌機版：Q1、Q2、Q3 整體高度縮短約五分之一（約 80%）
-   ============================================================ */
-@media (min-width: 768px) {
-  .kpi-board,
-  .q2-board,
-  .q3-board {
-    max-width: 450px;
-    width: 100%;
-    margin: 0 auto;
-    padding: clamp(16px, 2.4vw, 24px);
-    gap: clamp(14px, 2vw, 20px);
-    min-height: 0;
-  }
-
-  /* Q1 瓦蟎圖示與數字微幅跟著縮放 */
-  .kpi-hex-img {
-    width: clamp(76px, 10vw, 108px);
-  }
-
-  .kpi-number {
-    font-size: clamp(52px, 7.2vw, 88px);
-  }
-
-  /* Q3 蜂巢微幅縮放，讓比例一致 */
-  .q3-hex {
-    width: clamp(44px, 6.8vw, 72px);
   }
 }
