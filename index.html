@@ -556,61 +556,152 @@
     <p>作者：林昀臻｜視覺設計期末作品｜2026</p>
   </footer>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
-
-<!-- 定點停靠小蜜蜂（隨段落切換飛至對應位置） -->
-<div class="bee-flight-layer" aria-hidden="true">
-  <div id="flyingBee" class="flying-bee" data-stage="hero">
-    <div class="bee-bob">
-      <svg viewBox="0 0 36 36" width="32" height="32">
-        <g class="bee-wing">
-          <ellipse cx="15" cy="11" rx="6.5" ry="4" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(-25 15 11)" />
-          <ellipse cx="21" cy="11" rx="5.5" ry="3.5" fill="rgba(255,255,255,0.9)" stroke="#1f2328" stroke-width="1.2" transform="rotate(25 21 11)" />
-        </g>
-        <ellipse cx="18" cy="19" rx="10" ry="7" fill="#f2c242" stroke="#1f2328" stroke-width="1.6" />
-        <line x1="14" y1="12.5" x2="14" y2="25.5" stroke="#1f2328" stroke-width="2.4" />
-        <line x1="19" y1="12.2" x2="19" y2="25.8" stroke="#1f2328" stroke-width="2.4" />
-        <circle cx="24" cy="17.5" r="1.4" fill="#1f2328" />
-      </svg>
+  <!-- 定點停靠小蜜蜂 -->
+  <div class="bee-flight-layer" aria-hidden="true">
+    <div id="flyingBee" class="flying-bee" data-stage="hero">
+      ...
     </div>
   </div>
-</div>
 
-<script>
+  <script src="js/main.js"></script>
+    <script>
 (() => {
   const bee = document.getElementById("flyingBee");
   if (!bee) return;
 
-  // 依捲動進度（0 ~ 1）分成 5 站，直接用百分比算座標，保證會動
-  const stops = [
-    { x: 86, y: 22, r: -12 }, // Hero
-    { x: 54, y: 20, r: 8 },   // Q1
-    { x: 88, y: 26, r: -14 }, // Q2
-    { x: 16, y: 30, r: 14 },  // Q3
-    { x: 84, y: 78, r: -10 }  // 結論
-  ];
-
-  const updateBee = () => {
-    const doc = document.documentElement;
-    const max = Math.max(doc.scrollHeight - window.innerHeight, 1);
-    const ratio = Math.min(Math.max(window.scrollY / max, 0), 1);
-    const idx = Math.min(Math.floor(ratio * stops.length), stops.length - 1);
-    const spot = stops[idx];
-    const x = window.innerWidth * (spot.x / 100);
-    const y = window.innerHeight * (spot.y / 100);
-
-    bee.style.setProperty(
-      "transform",
-      `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) rotate(${spot.r}deg)`,
-      "important"
-    );
+  // 依閱讀動線定義停靠點（x, y 為視窗比例；side: 'left' 靠圖表、'right' 靠文字）
+  const stops = {
+    heroBg:   { x: 0.12, y: 0.16, tilt: 14 },   // 0. 背景左上開場
+    q1Chart:  { x: 0.56, y: 0.24, tilt: 8 },    // 1. 第一部分（Q1）圖表側
+    q1Text:   { x: 0.92, y: 0.34, tilt: -10 },  // 2. 第一部分（Q1）文字側
+    q2Chart:  { x: 0.56, y: 0.24, tilt: 8 },    // 3. 第二部分（Q2）圖表側
+    q2Text:   { x: 0.92, y: 0.36, tilt: -10 },  // 4. 第二部分（Q2）文字側
+    q3Chart:  { x: 0.14, y: 0.26, tilt: 14 },   // 5. 第三部分（Q3）圖表側
+    q3Text:   { x: 0.92, y: 0.36, tilt: -10 },  // 6. 第三部分（Q3）文字側
+    outro:    { x: 0.86, y: 0.78, tilt: -12 }   // 7. 結論／頁尾
   };
 
-  window.addEventListener("scroll", updateBee, { passive: true });
-  window.addEventListener("resize", updateBee);
-  document.addEventListener("click", () => setTimeout(updateBee, 150));
-  updateBee();
+  const getAnchorFromDOM = (key) => {
+    const isMobile = window.innerWidth <= 767;
+    const vh = window.innerHeight || 800;
+    const vw = window.innerWidth || 1200;
+
+    // 手機版：圖表固定上方，文字在下方，改用安全邊緣避免遮住置頂列
+    if (isMobile) {
+      const mobileMap = {
+        heroBg:  { x: 0.12, y: 0.14, tilt: 14 },
+        q1Chart: { x: 0.90, y: 0.14, tilt: -12 },
+        q1Text:  { x: 0.90, y: 0.72, tilt: -10 },
+        q2Chart: { x: 0.90, y: 0.14, tilt: -12 },
+        q2Text:  { x: 0.90, y: 0.72, tilt: -10 },
+        q3Chart: { x: 0.12, y: 0.14, tilt: 14 },
+        q3Text:  { x: 0.90, y: 0.72, tilt: -10 },
+        outro:   { x: 0.86, y: 0.82, tilt: -12 }
+      };
+      const m = mobileMap[key] || mobileMap.heroBg;
+      return { x: vw * m.x, y: vh * m.y, tilt: m.tilt };
+    }
+
+    // 桌機／平板：盡量貼近實際的圖表卡或文字卡邊緣
+    const activeStep = document.querySelector(".step.is-active");
+    const activeGraphic = document.querySelector(".chart-slot.is-active .kpi-board, .chart-slot.is-active .q2-board, .chart-slot.is-active .q3-board, .chart-slot.is-active .chart-frame");
+
+    if ((key === "q1Chart" || key === "q2Chart" || key === "q3Chart") && activeGraphic) {
+      const r = activeGraphic.getBoundingClientRect();
+      const targetX = key === "q3Chart" ? Math.max(28, r.left - 14) : Math.min(vw - 28, r.right + 16);
+      const targetY = Math.min(Math.max(r.top + 36, 96), vh * 0.65);
+      return { x: targetX, y: targetY, tilt: key === "q3Chart" ? 14 : -8 };
+    }
+
+    if ((key === "q1Text" || key === "q2Text" || key === "q3Text") && activeStep) {
+      const card = activeStep.querySelector(".step-card") || activeStep;
+      const r = card.getBoundingClientRect();
+      const targetX = Math.min(vw - 28, r.right + 14);
+      const targetY = Math.min(Math.max(r.top + 28, 120), vh * 0.68);
+      return { x: targetX, y: targetY, tilt: -12 };
+    }
+
+    const fallback = stops[key] || stops.heroBg;
+    return { x: vw * fallback.x, y: vh * fallback.y, tilt: fallback.tilt };
+  };
+
+  const resolveKey = () => {
+    const vh = window.innerHeight || 800;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    // 還在最上方 Hero 區時，停在背景左上
+    const story = document.querySelector(".story");
+    if (story) {
+      const storyTop = story.getBoundingClientRect().top;
+      if (storyTop > vh * 0.55) return "heroBg";
+    } else if (scrollY < vh * 0.5) {
+      return "heroBg";
+    }
+
+    // 進入結論區
+    const conclusion = document.getElementById("conclusion");
+    if (conclusion && conclusion.getBoundingClientRect().top < vh * 0.45) {
+      return "outro";
+    }
+
+    // 依目前啟動的 .step 判斷是第幾部分，再看該 step 在視窗內的進度切「圖表 → 文字」
+    const steps = Array.from(document.querySelectorAll(".step"));
+    let activeIdx = steps.findIndex((el) => el.classList.contains("is-active"));
+    if (activeIdx === -1 && steps.length) {
+      activeIdx = steps.findIndex((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < vh * 0.6 && r.bottom > vh * 0.2;
+      });
+    }
+
+    const part = activeIdx <= 0 ? "q1" : activeIdx === 1 ? "q2" : "q3";
+    const stepEl = steps[Math.max(activeIdx, 0)];
+    let isTextPhase = false;
+
+    if (stepEl) {
+      const r = stepEl.getBoundingClientRect();
+      // 該段落已捲過一半以上，視角重心轉向右側文字卡
+      const progressInStep = (vh * 0.5 - r.top) / Math.max(r.height, 1);
+      isTextPhase = progressInStep >= 0.35;
+    }
+
+    return isTextPhase ? `${part}Text` : `${part}Chart`;
+  };
+
+  let lastKey = "";
+  const moveBee = () => {
+    const key = resolveKey();
+    const pos = getAnchorFromDOM(key);
+    bee.dataset.stage = key;
+    bee.style.setProperty(
+      "transform",
+      `translate3d(${Math.round(pos.x)}px, ${Math.round(pos.y)}px, 0) rotate(${pos.tilt}deg)`,
+      "important"
+    );
+    lastKey = key;
+  };
+
+  let rafId = null;
+  const scheduleMove = () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      moveBee();
+    });
+  };
+
+  window.addEventListener("scroll", scheduleMove, { passive: true });
+  window.addEventListener("resize", scheduleMove);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".progress-dot, .q2-tab")) {
+      setTimeout(moveBee, 120);
+      setTimeout(moveBee, 450);
+    }
+  });
+
+  moveBee();
+  setTimeout(moveBee, 300);
 })();
 </script>
+
+</body>
