@@ -577,3 +577,40 @@
     </div>
   </div>
 </div>
+
+<script>
+(() => {
+  const bee = document.getElementById("flyingBee");
+  if (!bee) return;
+
+  // 依捲動進度（0 ~ 1）分成 5 站，直接用百分比算座標，保證會動
+  const stops = [
+    { x: 86, y: 22, r: -12 }, // Hero
+    { x: 54, y: 20, r: 8 },   // Q1
+    { x: 88, y: 26, r: -14 }, // Q2
+    { x: 16, y: 30, r: 14 },  // Q3
+    { x: 84, y: 78, r: -10 }  // 結論
+  ];
+
+  const updateBee = () => {
+    const doc = document.documentElement;
+    const max = Math.max(doc.scrollHeight - window.innerHeight, 1);
+    const ratio = Math.min(Math.max(window.scrollY / max, 0), 1);
+    const idx = Math.min(Math.floor(ratio * stops.length), stops.length - 1);
+    const spot = stops[idx];
+    const x = window.innerWidth * (spot.x / 100);
+    const y = window.innerHeight * (spot.y / 100);
+
+    bee.style.setProperty(
+      "transform",
+      `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) rotate(${spot.r}deg)`,
+      "important"
+    );
+  };
+
+  window.addEventListener("scroll", updateBee, { passive: true });
+  window.addEventListener("resize", updateBee);
+  document.addEventListener("click", () => setTimeout(updateBee, 150));
+  updateBee();
+})();
+</script>
