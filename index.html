@@ -171,70 +171,58 @@
                     type="button"
                     role="tab"
                     aria-selected="true"
-                    data-q2-view="avg">四季平均軌跡</button>
+                    data-q2-view="avg">四季平均軌跡（重點）</button>
                   <button
                     class="q2-tab"
                     type="button"
                     role="tab"
                     aria-selected="false"
-                    data-q2-view="trend">2015–2025 各季趨勢</button>
+                    data-q2-view="trend">2015–2025 全景趨勢</button>
                 </div>
 
-                <!-- 視角 1：四季平均軌跡 SVG（含圖例） -->
+                <!-- 視角 1：四季平均軌跡 SVG -->
                 <div class="q2-panel is-active" data-q2-panel="avg">
-                  <svg class="q2-svg" viewBox="0 0 460 300" role="img" aria-label="四季平均軌跡：Q1 15.3%、Q2 10.7%、Q3 12.4%、Q4 14.5%">
+                  <svg class="q2-svg" viewBox="0 0 420 290" role="img" aria-label="四季平均軌跡：Q1 15.3%、Q2 10.7%、Q3 12.4%、Q4 14.5%">
                     <!-- 背景網格線 (6% ~ 20%) -->
                     <g stroke="#e4d7b2" stroke-width="1" stroke-dasharray="2 3">
-                      <line x1="48" y1="36" x2="436" y2="36"/>
-                      <line x1="48" y1="68" x2="436" y2="68"/>
-                      <line x1="48" y1="100" x2="436" y2="100"/>
-                      <line x1="48" y1="132" x2="436" y2="132"/>
-                      <line x1="48" y1="164" x2="436" y2="164"/>
-                      <line x1="48" y1="196" x2="436" y2="196"/>
-                      <line x1="48" y1="228" x2="436" y2="228"/>
+                      <line x1="48" y1="30" x2="392" y2="30"/>
+                      <line x1="48" y1="62" x2="392" y2="62"/>
+                      <line x1="48" y1="94" x2="392" y2="94"/>
+                      <line x1="48" y1="126" x2="392" y2="126"/>
+                      <line x1="48" y1="158" x2="392" y2="158"/>
+                      <line x1="48" y1="190" x2="392" y2="190"/>
+                      <line x1="48" y1="222" x2="392" y2="222"/>
                     </g>
                     <!-- Y軸刻度文字 -->
                     <g fill="#5b636d" font-size="11" text-anchor="end">
-                      <text x="40" y="40">20%</text>
-                      <text x="40" y="72">18%</text>
-                      <text x="40" y="104">16%</text>
-                      <text x="40" y="136">14%</text>
-                      <text x="40" y="168">12%</text>
-                      <text x="40" y="200">10%</text>
-                      <text x="40" y="232">8%</text>
+                      <text x="40" y="34">20%</text>
+                      <text x="40" y="66">18%</text>
+                      <text x="40" y="98">16%</text>
+                      <text x="40" y="130">14%</text>
+                      <text x="40" y="162">12%</text>
+                      <text x="40" y="194">10%</text>
+                      <text x="40" y="226">8%</text>
                     </g>
                     <!-- 座標軸線 -->
-                    <line x1="48" y1="24" x2="48" y2="242" stroke="#c8bc9d" stroke-width="1.2"/>
-                    <line x1="48" y1="242" x2="436" y2="242" stroke="#c8bc9d" stroke-width="1.2"/>
+                    <line x1="48" y1="24" x2="48" y2="236" stroke="#c8bc9d" stroke-width="1.2"/>
+                    <line x1="48" y1="236" x2="392" y2="236" stroke="#c8bc9d" stroke-width="1.2"/>
 
-                    <!-- 圖例（放在四季平均軌跡視窗） -->
-                    <g font-size="10.5" fill="#1f2328">
-                      <line x1="274" y1="22" x2="294" y2="22" stroke="#1f2328" stroke-width="2.6"/>
-                      <text x="300" y="26">11 年四季均值</text>
-                      <line x1="274" y1="38" x2="294" y2="38" stroke="#c9c2b2" stroke-width="1.6"/>
-                      <text x="300" y="42" fill="#5b636d">各年軌跡</text>
-                      <circle cx="280" cy="54" r="3.4" fill="#c86b28"/><text x="288" y="58">Q1 冬末</text>
-                      <circle cx="334" cy="54" r="3.4" fill="#4f9a74"/><text x="342" y="58">Q2 春末</text>
-                      <circle cx="280" cy="70" r="3.4" fill="#dfa837"/><text x="288" y="74">Q3 盛夏</text>
-                      <circle cx="334" cy="70" r="3.4" fill="#4374b3"/><text x="342" y="74">Q4 秋冬</text>
-                    </g>
-
-                    <!-- 各年灰色軌跡背景線 -->
+                    <!-- 各年灰色軌跡背景線（示意 11 年分佈範圍） -->
                     <g fill="none" stroke="#d5cfc0" stroke-width="1.2" opacity="0.85">
-                      <polyline points="94,68 186,164 278,132 370,132"/>
-                      <polyline points="94,100 186,164 278,164 370,100"/>
-                      <polyline points="94,132 186,212 278,148 370,132"/>
-                      <polyline points="94,84 186,180 278,132 370,116"/>
-                      <polyline points="94,116 186,148 278,132 370,180"/>
-                      <polyline points="94,132 186,228 278,180 370,100"/>
-                      <polyline points="94,100 186,212 278,212 370,116"/>
-                      <polyline points="94,148 186,164 278,132 370,84"/>
-                      <polyline points="94,84 186,148 278,164 370,132"/>
+                      <polyline points="92,62 184,158 276,126 368,126"/>
+                      <polyline points="92,94 184,158 276,158 368,94"/>
+                      <polyline points="92,126 184,206 276,142 368,126"/>
+                      <polyline points="92,78 184,174 276,126 368,110"/>
+                      <polyline points="92,110 184,142 276,126 368,174"/>
+                      <polyline points="92,126 184,222 276,174 368,94"/>
+                      <polyline points="92,94 184,206 276,206 368,110"/>
+                      <polyline points="92,142 184,158 276,126 368,78"/>
+                      <polyline points="92,78 184,142 276,158 368,126"/>
                     </g>
 
                     <!-- 11年四季平均黑線 (15.3%, 10.7%, 12.4%, 14.5%) -->
                     <polyline
-                      points="94,111.2 186,184.8 278,157.6 370,124"
+                      points="92,105.2 184,178.8 276,151.6 368,118"
                       fill="none"
                       stroke="#1f2328"
                       stroke-width="3.2"
@@ -242,37 +230,37 @@
                       stroke-linejoin="round"/>
 
                     <!-- 四季資料點 -->
-                    <circle cx="94" cy="111.2" r="6" fill="#c86b28" stroke="#1f2328" stroke-width="1.8"/>
-                    <circle cx="186" cy="184.8" r="6" fill="#4f9a74" stroke="#1f2328" stroke-width="1.8"/>
-                    <circle cx="278" cy="157.6" r="6" fill="#dfa837" stroke="#1f2328" stroke-width="1.8"/>
-                    <circle cx="370" cy="124" r="6" fill="#4374b3" stroke="#1f2328" stroke-width="1.8"/>
+                    <circle cx="92" cy="105.2" r="6" fill="#c86b28" stroke="#1f2328" stroke-width="1.8"/>
+                    <circle cx="184" cy="178.8" r="6" fill="#4f9a74" stroke="#1f2328" stroke-width="1.8"/>
+                    <circle cx="276" cy="151.6" r="6" fill="#dfa837" stroke="#1f2328" stroke-width="1.8"/>
+                    <circle cx="368" cy="118" r="6" fill="#4374b3" stroke="#1f2328" stroke-width="1.8"/>
 
                     <!-- 數值標籤 -->
                     <g font-size="13" font-weight="700" text-anchor="middle">
-                      <text x="94" y="98" fill="#c86b28">15.3%</text>
-                      <text x="186" y="208" fill="#4f9a74">10.7%</text>
-                      <text x="278" y="181" fill="#c88a1e">12.4%</text>
-                      <text x="370" y="110" fill="#4374b3">14.5%</text>
+                      <text x="92" y="92" fill="#c86b28">15.3%</text>
+                      <text x="184" y="202" fill="#4f9a74">10.7%</text>
+                      <text x="276" y="175" fill="#c88a1e">12.4%</text>
+                      <text x="368" y="104" fill="#4374b3">14.5%</text>
                     </g>
 
                     <!-- X軸季節標籤 -->
                     <g fill="#1f2328" font-size="12" font-weight="700" text-anchor="middle">
-                      <text x="94" y="262">Q1</text>
-                      <text x="186" y="262">Q2</text>
-                      <text x="278" y="262">Q3</text>
-                      <text x="370" y="262">Q4</text>
+                      <text x="92" y="256">Q1</text>
+                      <text x="184" y="256">Q2</text>
+                      <text x="276" y="256">Q3</text>
+                      <text x="368" y="256">Q4</text>
                     </g>
                     <g fill="#5b636d" font-size="10.5" text-anchor="middle">
-                      <text x="94" y="278">（冬末）</text>
-                      <text x="186" y="278">（春末）</text>
-                      <text x="278" y="278">（盛夏）</text>
-                      <text x="370" y="278">（秋冬）</text>
+                      <text x="92" y="272">（冬末）</text>
+                      <text x="184" y="272">（春末）</text>
+                      <text x="276" y="272">（盛夏）</text>
+                      <text x="368" y="272">（秋冬）</text>
                     </g>
                   </svg>
                   <p class="q2-caption">黑線為 11 年四季均值，灰線為各年軌跡；冬末 Q1（15.3%）與秋冬 Q4（14.5%）明顯高於春末 Q2（10.7%）。</p>
                 </div>
 
-                <!-- 視角 2：2015–2025 全景趨勢 SVG（每季點點皆標示） -->
+                <!-- 視角 2：2015–2025 全景趨勢 SVG -->
                 <div class="q2-panel" data-q2-panel="trend">
                   <svg class="q2-svg" viewBox="0 0 640 280" role="img" aria-label="2015 至 2025 季度損失率趨勢線，最高 2015 Q1 18%，2019 Q2 未調查，最低 2020 Q2 8%">
                     <!-- 背景網格線 (6% ~ 20%) -->
@@ -299,6 +287,16 @@
                     <line x1="44" y1="24" x2="44" y2="236" stroke="#c8bc9d" stroke-width="1.2"/>
                     <line x1="44" y1="236" x2="620" y2="236" stroke="#c8bc9d" stroke-width="1.2"/>
 
+                    <!-- 圖例 -->
+                    <g font-size="10.5" fill="#1f2328">
+                      <line x1="360" y1="24" x2="380" y2="24" stroke="#1f2328" stroke-width="2.2"/>
+                      <text x="386" y="28">季度損失率趨勢線</text>
+                      <circle cx="370" cy="40" r="3.5" fill="#c86b28"/><text x="380" y="44">Q1 冬末初春（越冬高峰）</text>
+                      <circle cx="370" cy="56" r="3.5" fill="#4f9a74"/><text x="380" y="60">Q2 春末夏初（繁殖低谷）</text>
+                      <circle cx="370" cy="72" r="3.5" fill="#dfa837"/><text x="380" y="76">Q3 夏季盛期（主採蜜期）</text>
+                      <circle cx="370" cy="88" r="3.5" fill="#4374b3"/><text x="380" y="92">Q4 秋冬季節（準備越冬）</text>
+                    </g>
+
                     <!-- 前段折線 (2015 Q1 ~ 2019 Q1) -->
                     <polyline
                       points="58,60 71,150 84,120 97,120 110,90 123,150 136,150 149,90 162,120 175,195 188,135 201,120 214,75 227,165 240,120 253,105 266,105"
@@ -312,31 +310,43 @@
                       points="292,120 305,165 318,120 331,210 344,165 357,90 370,90 383,195 396,195 409,105 422,135 435,150 448,120 461,90 474,150 487,180 500,105 513,105 526,75 539,135 552,150 565,120 578,120 591,165 604,150 617,135"
                       fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 
-                    <!-- 每季資料點（依 Q1 橘、Q2 綠、Q3 黃、Q4 藍循環標示） -->
-                    <g stroke="#1f2328" stroke-width="0.9">
-                      <!-- 2015 -->
-                      <circle cx="58" cy="60" r="5" fill="#c86b28" stroke-width="1.3"/>
-                      <circle cx="71" cy="150" r="3.4" fill="#4f9a74"/>
-                      <circle cx="84" cy="120" r="3.4" fill="#dfa837"/>
-                      <circle cx="97" cy="120" r="3.4" fill="#4374b3"/>
-                      <!-- 2016 -->
-                      <circle cx="110" cy="90" r="3.4" fill="#c86b28"/>
-                      <circle cx="123" cy="150" r="3.4" fill="#4f9a74"/>
-                      <circle cx="136" cy="150" r="3.4" fill="#dfa837"/>
-                      <circle cx="149" cy="90" r="3.4" fill="#4374b3"/>
-                      <!-- 2017 -->
-                      <circle cx="162" cy="120" r="3.4" fill="#c86b28"/>
-                      <circle cx="175" cy="195" r="3.4" fill="#4f9a74"/>
-                      <circle cx="188" cy="135" r="3.4" fill="#dfa837"/>
-                      <circle cx="201" cy="120" r="3.4" fill="#4374b3"/>
-                      <!-- 2018 -->
-                      <circle cx="214" cy="75" r="3.4" fill="#c86b28"/>
-                      <circle cx="227" cy="165" r="3.4" fill="#4f9a74"/>
-                      <circle cx="240" cy="120" r="3.4" fill="#dfa837"/>
-                      <circle cx="253" cy="105" r="3.4" fill="#4374b3"/>
-                      <!-- 2019 (Q2 未調查留白) -->
-                      <circle cx="266" cy="105" r="3.4" fill="#c86b28"/>
-                      <circle cx="292" cy="120" r="3.4" fill="#dfa837"/>
+                    <!-- 重點標註圓點 -->
+                    <circle cx="58" cy="60" r="4.5" fill="#c86b28" stroke="#1f2328" stroke-width="1"/>
+                    <circle cx="331" cy="210" r="4.5" fill="#4f9a74" stroke="#1f2328" stroke-width="1"/>
+                    <circle cx="526" cy="75" r="3.5" fill="#c86b28"/>
+                    <circle cx="617" cy="135" r="3.5" fill="#4374b3"/>
+
+                    <!-- 重點文字註記 -->
+                    <text x="64" y="42" fill="#c86b28" font-size="10.5" font-weight="700">歷史最高</text>
+                    <text x="64" y="54" fill="#c86b28" font-size="10.5" font-weight="700">2015 Q1: 18%</text>
+
+                    <text x="279" y="144" fill="#5b636d" font-size="9.5" text-anchor="middle">2019 Q2</text>
+                    <text x="279" y="155" fill="#5b636d" font-size="9.5" text-anchor="middle">未調查</text>
+
+                    <text x="331" y="226" fill="#4f9a74" font-size="10.5" font-weight="700" text-anchor="middle">歷史最低</text>
+                    <text x="331" y="238" fill="#4f9a74" font-size="10.5" font-weight="700" text-anchor="middle">2020 Q2: 8%</text>
+
+                    <!-- X軸年份 -->
+                    <g fill="#5b636d" font-size="10.5" text-anchor="middle">
+                      <text x="58" y="256">2015</text>
+                      <text x="110" y="256">2016</text>
+                      <text x="162" y="256">2017</text>
+                      <text x="214" y="256">2018</text>
+                      <text x="266" y="256">2019</text>
+                      <text x="318" y="256">2020</text>
+                      <text x="370" y="256">2021</text>
+                      <text x="422" y="256">2022</text>
+                      <text x="474" y="256">2023</text>
+                      <text x="526" y="256">2024</text>
+                      <text x="578" y="256">2025</text>
+                    </g>
+                  </svg>
+                  <p class="q2-caption">補充脈絡：歷史最高為 2015 Q1（18%），2019 Q2 未調查，歷史最低為 2020 Q2（8%）。</p>
+                </div>
+              </div>
+            </div>
+            <p class="chart-note">資料來源：https://esmis.nal.usda.gov/publication/honey-bee-colonies</p>
+          </figure>
 
           <!-- 圖表 Q3：趨勢或關係 -->
           <figure class="chart-slot" data-slot="2">
