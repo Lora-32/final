@@ -957,3 +957,60 @@ button,
 .q2-tab {
   cursor: pointer;
 }
+/* ============================================================
+   微調：桌機 Q1 五小項放大 ＋ 手機 Q1/Q2/Q3 與結論字級縮小
+   ============================================================ */
+.kpi-sublist {
+  gap: 12px 16px;
+  padding-top: 22px;
+}
+
+.kpi-subitem {
+  padding: 13px 16px;
+  font-size: 15.5px;
+}
+
+.kpi-mini-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.kpi-subitem strong {
+  font-size: 17px;
+}
+
+@media (max-width: 767px) {
+  .step-card h2 {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .step-card p {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  .progress-dot {
+    font-size: 11px;
+    padding: 2px 9px;
+  }
+
+  .q3-title {
+    font-size: 19px;
+  }
+
+  #conclusion h2 {
+    font-size: 21px;
+  }
+
+  .takeaway {
+    font-size: 16.5px;
+    line-height: 1.55;
+    padding-left: 14px;
+  }
+
+  .next-steps li {
+    font-size: 14px;
+    padding: 13px 15px;
+  }
+}
