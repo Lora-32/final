@@ -801,48 +801,6 @@ a {
   color: var(--ink-soft);
   margin-top: 8px;
 }
-/*/* ============================================================
-   Q3 蜂巢群比例卡（精簡版）
-   ============================================================ */
-.q3-cluster-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.q3-cluster {
-  width: min(100%, 380px);
-  height: auto;
-}
-
-.q3-cell polygon {
-  fill: rgba(246, 238, 214, 0.55);
-  stroke: #d8cca8;
-  stroke-width: 2.5;
-}
-
-.q3-cell.is-filled polygon {
-  fill: #f0c859;
-  stroke: #c88a1e;
-  stroke-width: 3;
-}
-
-.q3-icons {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.q3-icons .kpi-mini-icon {
-  width: 16px;
-  height: 16px;
-  color: var(--ink-soft);
-}
-
-.q3-icons strong {
-  margin-left: 2px;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
 
 /* ============================================================
    自訂小蜜蜂鼠標（免圖片檔，直接用內嵌 SVG）
